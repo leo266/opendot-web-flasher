@@ -20,5 +20,5 @@ for (const [relative, info] of Object.entries(lock.packages)) {
   for (const name of names) sections.push(`\n--- ${name} ---\n${fs.readFileSync(path.join(relative, name), 'utf8')}\n`);
 }
 fs.mkdirSync('public/licenses', {recursive: true});
-fs.writeFileSync('public/licenses/THIRD_PARTY.txt', sections.join(''));
+fs.writeFileSync('public/licenses/THIRD_PARTY.txt', sections.join('').trimEnd()+'\n');
 console.log(`Collected license notices for ${sections.filter(x=>x.startsWith('\n===')).length} runtime packages.`);
