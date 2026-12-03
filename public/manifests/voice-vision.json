@@ -1,0 +1,17 @@
+{
+  "name": "XiaoZhi voice & vision",
+  "version": "2.5.3",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/xiaozhi-peripheral-control.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
