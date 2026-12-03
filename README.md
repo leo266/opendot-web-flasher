@@ -1,26 +1,44 @@
 # opendot Web Flasher
 
-Reusable, browser-based firmware installation built with ESP Web Tools (Apache-2.0).
-
 Live site: https://leo266.github.io/opendot-web-flasher/
-Tutorial: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/
+Tutorials: https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/
 
-## Develop and build
+A reusable browser installer with a device-picture picker, firmware selector, version selector and shared device actions. Its arrangement follows the user-selected [reference installer](https://lafvintech.github.io/Lafvin_Web_Flasher/). The opendot interface is independently implemented; the flashing engine is Espressif esptool-js 0.7.1 (Apache-2.0).
 
-Use Node.js 22.12+ or 24. Run `npm ci`, `npm run check`, then `npm run dev` or `npm run build`. GitHub Actions builds and deploys `dist` to GitHub Pages. HTTPS or localhost and a Web Serial capable desktop browser are required.
+## Develop and publish
 
-## Add another opendot product
+Use Node.js 22.12+ or 24. Run npm ci, npm run check, npm test, npm run licenses and npm run build. npm run dev starts a local preview. GitHub Actions validates and deploys dist to GitHub Pages.
 
-1. Add its merged firmware under `public/firmware/`, retaining the matching source and licenses.
-2. Add an ESP Web Tools manifest under `public/manifests/` with the correct chip family and flash offsets. The current catalog validator accepts a single merged image at offset 0.
-3. Add a product entry to `public/catalog.json`, with kit pictures, demonstration IDs, required hardware, instructions and tutorial links.
-4. Set each demo's exact byte length and SHA-256. The browser checks both before enabling installation. Run `npm run check`.
-5. Push to `main`; the Pages workflow deploys the update. Share a direct link using `?product=<id>&kit=<id>&demo=<id>`.
+Desktop Chrome or Edge, HTTPS (or localhost), a USB data cable and the device driver are required for Web Serial.
 
-The installer selects a chip-specific build through ESP Web Tools. It never calls a generic chip's image safe for a different product. Switching kit/demo invalidates pending download checks and clears installation acknowledgement. Firmware and manifest files are same-origin to avoid cross-origin download failures.
+## Customer flow
 
-The current 3-item kit starts with hardware identification and does not offer an application requiring absent LCD/audio hardware. The 4-, 7- and 11-item profiles offer their matched demonstrations. AIoT11 remains an engineering firmware until physical module acceptance is completed.
+1. Select device: choose a product/kit by its real package image.
+2. Select firmware, then version. Wait for the file's size and SHA-256 check.
+3. Connect: select the actual serial port. Connection alone does not erase or write.
+4. Flash: review the selected release, wiring and erase choice, acknowledge, then Install.
+5. Wait for write verification. A 100% byte transfer does not precede the completion check.
+6. Follow the selected tutorial after reset. Console shows loader output; Serial Monitor provides application output for compatible firmware.
 
-## Licensing
+The ESP32-S3 kit images require the detected chip and 16 MB flash to match before any erase/write. Header parameters are preserved. The selected verified bytes are used directly for writing, with device-side MD5 comparison. Changing selection invalidates unfinished download checks. During flashing, selection, disconnect and serial transmission are disabled. A failed write never produces a completed status.
 
-ESP Web Tools and bundled dependencies retain their own licenses. See `public/licenses` and `public/licenses.html`. Firmware source archives preserve upstream notices. opendot is the product-facing brand; third-party names identify technology without implying endorsement.
+Merged images overwrite every sector in their written range, including padded settings regions, even without full Erase Flash. AIoT11 reserves UART TX0 for the ultrasonic trigger, so application Serial Monitor is disabled for that selection.
+
+## Add an opendot product or release
+
+1. Put its merged image under public/firmware/, with matching source and license notices.
+2. Add a manifest under public/manifests/. Current validation accepts one merged image at offset 0.
+3. Add a product and kits to public/catalog.json, with package images, allowed demo IDs and tutorial links.
+4. Each demo has an ID, firmware name, version, chip, optional flashSize (defaults to 16MB for the current S3 board), requirements, manifest, exact byte length and SHA-256.
+5. For multiple versions, create unique demo IDs with a common firmware family field; include each allowed release ID in the kit's demos list. The UI groups these releases under one firmware and lists their versions.
+6. Check, test, build and push to main. Direct links use ?product=<id>&kit=<id>&demo=<release-id>.
+
+The 3-item kit starts with hardware setup and offers no program requiring missing LCD/audio modules. The 4-, 7- and 11-item choices expose matching lessons.
+
+## Verification scope
+
+Node tests cover incompatible deep links, version isolation, chip/capacity mismatch before write, failed verification, reset recovery, idle reader cancellation and concurrent operation guards. These software tests do not claim a real Web Serial flash. Browser hardware writing and the combined eleven-item peripheral acceptance still need an actual device session.
+
+## Licenses
+
+The opendot source is Apache-2.0. Runtime dependencies retain their license texts in public/licenses/THIRD_PARTY.txt; regenerate with npm run licenses. Firmware source releases preserve their own notices.

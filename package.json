@@ -1,18 +1,20 @@
 {
   "name": "opendot-web-flasher",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 18765",
     "build": "vite build --base=./",
     "check": "node tools/check-catalog.mjs",
-    "licenses": "node tools/collect-licenses.mjs"
-  },
-  "dependencies": {
-    "esp-web-tools": "10.5.2"
+    "licenses": "node tools/collect-licenses.mjs",
+    "test": "node --test tools/session.test.mjs"
   },
   "devDependencies": {
     "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.0.1",
+    "esptool-js": "0.7.1"
   }
 }

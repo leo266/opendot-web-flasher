@@ -8,6 +8,7 @@ const ids=new Set();
 for(const product of catalog.products){
   if(ids.has(product.id))throw Error('Duplicate product id');ids.add(product.id);
   const demos=new Map(product.demos.map(d=>[d.id,d]));
+  if(demos.size!==product.demos.length)throw Error('Duplicate demo id');
   for(const kit of product.kits){for(const id of kit.demos)if(!demos.has(id))throw Error('Unknown demo '+id);if(!fs.existsSync(path.join(root,kit.image)))throw Error('Missing kit image');}
   for(const demo of product.demos){
     const manifestFile=path.resolve(root,demo.manifest);if(!manifestFile.startsWith(root+path.sep))throw Error('Unsafe manifest path');
