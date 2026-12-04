@@ -1,6 +1,6 @@
 {
-  "name": "Voice, vision & four peripherals",
-  "version": "2.5.3-aiot11.1",
+  "name": "RGB + servo + DHT11",
+  "version": "2.5.3-aiot11.3",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [
@@ -8,7 +8,7 @@
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "../firmware/gotry-shield-aiot11.bin",
+          "path": "../firmware/opendot-aiot11-rgb.bin",
           "offset": 0
         }
       ]

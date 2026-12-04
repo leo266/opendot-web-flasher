@@ -24,8 +24,8 @@ function updateControls(){
   $('firmwareSelect').disabled=busy||!kit||!kit.demos.length;
   $('versionSelect').disabled=busy||!demo;
   $('flashBaud').disabled=busy;$('eraseFlash').disabled=busy;
-  $('monitorButton').disabled=busy||!connected||demo?.id==='aiot11';
-  $('monitorButton').title=demo?.id==='aiot11'?'UART application logging is disabled because GPIO43 drives the ultrasonic trigger.':'';
+  $('monitorButton').disabled=busy||!connected;
+  $('monitorButton').title='Application UART output is available at 115200 baud.';
   $('connectionStatus').textContent=busy?'Working…':connected?'Serial connected':'Not connected';$('connectionStatus').className='connection-status'+(connected?' connected':'');
 }
 function safeUrl(value,base=location.href){const u=new URL(value,base);if(u.origin!==location.origin)throw Error('Firmware must be hosted on this site.');return u.href;}

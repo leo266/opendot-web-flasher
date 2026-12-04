@@ -44,12 +44,11 @@
           "image": "images/kit11.png",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
           "demos": [
-            "aiot11",
-            "voice-vision",
-            "camera-preview"
+            "aiot11-rgb",
+            "aiot11-ultrasonic"
           ],
           "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/firmware.html",
-          "defaultDemo": "aiot11",
+          "defaultDemo": "aiot11-rgb",
           "factoryFirmware": true
         }
       ],
@@ -95,25 +94,46 @@
           "notice": ""
         },
         {
-          "id": "aiot11",
-          "name": "Voice, vision & four peripherals",
-          "summary": "SG90, DHT11, HC-SR04 and eight-pixel WS2812 device tools.",
-          "description": "SG90, DHT11, HC-SR04 and eight-pixel WS2812 device tools.",
-          "version": "2.5.3-aiot11.1",
+          "id": "aiot11-rgb",
+          "name": "RGB + servo + DHT11",
+          "summary": "RGB + servo + DHT11 with voice, camera and BOOT listening.",
+          "description": "RGB + servo + DHT11 with voice, camera and BOOT listening. GPIO48 is dedicated to the selected peripheral.",
+          "version": "2.5.3-aiot11.3",
           "chip": "ESP32-S3",
-          "manifest": "manifests/aiot11.json",
-          "sha256": "a1f8274783e7ad417fb08242941570e4d3172c3cbb9594c168a3de977343d82f",
+          "manifest": "manifests/aiot11-rgb.json",
+          "sha256": "a3c8a0884c8f334d2574938a75c3a604740bbc0983471114011fa132fe9d4eb5",
           "bytes": 9651461,
           "requirements": [
-            "Keep the display and audio connections unchanged.",
-            "SG90=14, DHT11 DATA=3, ultrasonic TRIG=43 / ECHO=46 through a divider, strip DIN=48.",
-            "Use a suitable external 5 V supply for servo/strip, with common ground.",
-            "Remove the TF card. UART application logs are disabled because GPIO43 is the ultrasonic trigger."
+            "Keep LCD and audio wiring unchanged. BOOT GPIO0 remains click-to-talk.",
+            "Servo signal14, DHT11 DATA3. All supplied peripherals use Shield 3V3 and GND.",
+            "Strip DIN48; disconnect the ultrasonic module.",
+            "Power off before changing wiring. Remove the TF card and use CH343 USB-C."
           ],
-          "after": "Configure Wi-Fi and bind the device. Follow the individual peripheral lessons before running combined commands.",
+          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile\u2019s illustrated tests.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
-          "status": "engineering",
-          "notice": "Engineering firmware: all four tool families compile; combined peripheral acceptance remains pending. Follow the exact wiring and test each module."
+          "status": "hardware-tested",
+          "notice": "Choose one GPIO48 device: RGB DIN or ultrasonic TRIG. The two peripheral profiles are separate applications."
+        },
+        {
+          "id": "aiot11-ultrasonic",
+          "name": "Ultrasonic + servo + DHT11",
+          "summary": "Ultrasonic + servo + DHT11 with voice, camera and BOOT listening.",
+          "description": "Ultrasonic + servo + DHT11 with voice, camera and BOOT listening. GPIO48 is dedicated to the selected peripheral.",
+          "version": "2.5.3-aiot11.3",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/aiot11-ultrasonic.json",
+          "sha256": "8af88c37c5929f3708d15e9f2aa3868034740d3fc621d97c4529b89bf33c2123",
+          "bytes": 9651461,
+          "requirements": [
+            "Keep LCD and audio wiring unchanged. BOOT GPIO0 remains click-to-talk.",
+            "Servo signal14, DHT11 DATA3. All supplied peripherals use Shield 3V3 and GND.",
+            "Ultrasonic TRIG48 / ECHO46 direct, supplied 3.3-5 V-compatible module at 3.3 V. Disconnect the RGB strip.",
+            "Power off before changing wiring. Remove the TF card and use CH343 USB-C."
+          ],
+          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile\u2019s illustrated tests.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
+          "status": "hardware-tested",
+          "notice": "Choose one GPIO48 device: RGB DIN or ultrasonic TRIG. The two peripheral profiles are separate applications."
         }
       ]
     }

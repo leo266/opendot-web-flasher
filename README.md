@@ -24,7 +24,7 @@ Kits 4, 7 and 11 ship with firmware preinstalled. Customers should start with th
 
 The ESP32-S3 kit images require the detected chip and 16 MB flash to match before any erase/write. Header parameters are preserved. The selected verified bytes are used directly for writing, with device-side MD5 comparison. Changing selection invalidates unfinished download checks. During flashing, selection, disconnect and serial transmission are disabled. A failed write never produces a completed status.
 
-Merged images overwrite every sector in their written range, including padded settings regions, even without full Erase Flash. AIoT11 reserves UART TX0 for the ultrasonic trigger, so application Serial Monitor is disabled for that selection.
+Merged images overwrite every sector in their written range, including padded settings regions, even without full Erase Flash. The 11-item kit now has two version2.5.3-aiot11.3 images: RGB DIN48 + servo14 + DHT11 DATA3, or ultrasonic TRIG48/ECHO46 + servo14 + DHT11 DATA3. All supplied peripheral power uses Shield3V3 in the tested setup. GPIO48 has one owner, GPIO0 remains BOOT click-to-talk, and UART0 Serial Monitor is enabled in both.
 
 ## Add an opendot product or release
 
