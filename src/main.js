@@ -34,6 +34,8 @@ function requirementList(target){target.replaceChildren();if(!demo)return;const 
 function updateUrl(){if(!kit)return;const q=new URLSearchParams({product:product.id,kit:kit.id});if(demo)q.set('demo',demo.id);history.replaceState(null,'','?'+q);}
 async function selectDemo(next){
   const token=++generation;demo=next;verifiedImage=null;$('selectionDetails').hidden=false;$('afterPanel').hidden=!demo;$('notesButton').disabled=!demo;
+  $('progressArea').hidden=true;$('progressBar').value=0;$('progressValue').textContent='0%';$('progressLabel').textContent='';
+  status(session.connected?'Serial connected. Verify the selected firmware before flashing.':'Use the CH343 USB-C port and a USB data cable.');
   $('versionStep').classList.toggle('active',!!demo);$('demoTitle').textContent=demo?.name||(kit.demos.length?'Choose firmware':'Start with the hardware');
   $('description').textContent=demo?.description||(kit.demos.length?'Choose the firmware and version for your intended lesson.':'The 3-item kit has no display or audio modules. Follow its hardware tutorial before adding a demonstration.');
   $('lessonLink').href=kit.lesson||demo?.lesson;
