@@ -36,7 +36,10 @@ async function selectDemo(next){
   const token=++generation;demo=next;verifiedImage=null;$('selectionDetails').hidden=false;$('afterPanel').hidden=!demo;$('notesButton').disabled=!demo;
   $('versionStep').classList.toggle('active',!!demo);$('demoTitle').textContent=demo?.name||(kit.demos.length?'Choose firmware':'Start with the hardware');
   $('description').textContent=demo?.description||(kit.demos.length?'Choose the firmware and version for your intended lesson.':'The 3-item kit has no display or audio modules. Follow its hardware tutorial before adding a demonstration.');
-  $('lessonLink').href=demo?.lesson||kit.lesson;$('afterText').textContent=demo?.after||'';requirementList($('requirements'));updateUrl();
+  $('lessonLink').href=kit.lesson||demo?.lesson;
+  $('installGuideLink').href=kit.installation||'guide.html';$('supportGuideLink').href=kit.installation||'guide.html';
+  if(kit.factoryFirmware)$('description').textContent+=' Factory firmware is preinstalled. Start with the tutorial function tests; use this installer for recovery or updates.';
+  $('afterText').textContent=demo?.after||'';requirementList($('requirements'));updateUrl();
   if(!demo){$('integrity').textContent=kit.demos.length?'Select a firmware above.':'No firmware is required for the first hardware lesson.';$('integrity').className='';updateControls();return;}
   $('integrity').textContent='Checking firmware download…';$('integrity').className='';updateControls();
   try{
@@ -58,8 +61,8 @@ function selectFirmware(id,wanted){
 function selectKit(p,k,wanted){
   product=p;kit=k;$('deviceButton').replaceChildren(make('span',k.name),make('span','⌄'));$('deviceButton').title=p.name+' — '+k.name;
   const choices=firmwareChoices(p,k);fillOptions($('firmwareSelect'),choices.map(d=>[d.id,d.name]),'Select firmware');
-  const wantedDemo=p.demos.find(d=>d.id===wanted&&k.demos.includes(d.id));const id=wantedDemo?(wantedDemo.firmware||wantedDemo.id):choices[0]?.id||'';
-  $('firmwareSelect').value=id;$('firmwareStep').classList.toggle('active',choices.length>0);selectFirmware(id,wanted);
+  const wantedDemo=p.demos.find(d=>d.id===(wanted||k.defaultDemo)&&k.demos.includes(d.id));const id=wantedDemo?(wantedDemo.firmware||wantedDemo.id):choices[0]?.id||'';
+  $('firmwareSelect').value=id;$('firmwareStep').classList.toggle('active',choices.length>0);selectFirmware(id,wantedDemo?.id);
   for(const b of $('deviceList').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.product===p.id&&b.dataset.kit===k.id));
 }
 function renderDevices(){

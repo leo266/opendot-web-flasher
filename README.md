@@ -13,6 +13,8 @@ Desktop Chrome or Edge, HTTPS (or localhost), a USB data cable and the device dr
 
 ## Customer flow
 
+Kits 4, 7 and 11 ship with firmware preinstalled. Customers should start with their own tutorial's hardware connections and function tests. This installer is for restoration, updates or development. Device selection defaults to the kit's matched application, and both tutorial/support links stay within the selected kit's complete four-step tutorial.
+
 1. Select device: choose a product/kit by its real package image.
 2. Select firmware, then version. Wait for the file's size and SHA-256 check.
 3. Connect: select the actual serial port. Connection alone does not erase or write.
@@ -28,7 +30,7 @@ Merged images overwrite every sector in their written range, including padded se
 
 1. Put its merged image under public/firmware/, with matching source and license notices.
 2. Add a manifest under public/manifests/. Current validation accepts one merged image at offset 0.
-3. Add a product and kits to public/catalog.json, with package images, allowed demo IDs and tutorial links.
+3. Add a product and kits to public/catalog.json, with package images, allowed demo IDs, tutorial links and an installation guide. Optional defaultDemo selects the kit's intended initial application; factoryFirmware indicates a preinstalled application.
 4. Each demo has an ID, firmware name, version, chip, optional flashSize (defaults to 16MB for the current S3 board), requirements, manifest, exact byte length and SHA-256.
 5. For multiple versions, create unique demo IDs with a common firmware family field; include each allowed release ID in the kit's demos list. The UI groups these releases under one firmware and lists their versions.
 6. Check, test, build and push to main. Direct links use ?product=<id>&kit=<id>&demo=<release-id>.

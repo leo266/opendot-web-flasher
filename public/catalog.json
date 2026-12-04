@@ -9,38 +9,48 @@
           "id": "kit3",
           "name": "3-item kit",
           "image": "images/kit3.png",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/index.html",
-          "demos": []
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/functions.html",
+          "demos": [],
+          "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/firmware.html"
         },
         {
           "id": "kit4",
           "name": "4-item kit",
           "image": "images/kit4.png",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/index.html",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/functions.html",
           "demos": [
             "camera-preview"
-          ]
+          ],
+          "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/firmware.html",
+          "defaultDemo": "camera-preview",
+          "factoryFirmware": true
         },
         {
           "id": "kit7",
           "name": "7-item kit",
           "image": "images/kit7.png",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/index.html",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/functions.html",
           "demos": [
             "voice-vision",
             "camera-preview"
-          ]
+          ],
+          "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/firmware.html",
+          "defaultDemo": "voice-vision",
+          "factoryFirmware": true
         },
         {
           "id": "kit11",
           "name": "11-item kit",
           "image": "images/kit11.png",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/index.html",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
           "demos": [
             "aiot11",
             "voice-vision",
             "camera-preview"
-          ]
+          ],
+          "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/firmware.html",
+          "defaultDemo": "aiot11",
+          "factoryFirmware": true
         }
       ],
       "demos": [
@@ -60,7 +70,7 @@
             "Remove the TF card. Use the CH343 USB-C data connection."
           ],
           "after": "After reset, the display should show a moving camera image. No Wi-Fi or account is needed.",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/preview.html",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/functions.html",
           "status": "validated",
           "notice": ""
         },
@@ -80,7 +90,7 @@
             "Remove the TF card. Use your own 2.4 GHz Wi-Fi and XiaoZhi account."
           ],
           "after": "Press RESET, configure Wi-Fi, bind the six-digit code, then say Hi ESP.",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/conversation.html",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/functions.html",
           "status": "validated",
           "notice": ""
         },
@@ -101,7 +111,7 @@
             "Remove the TF card. UART application logs are disabled because GPIO43 is the ultrasonic trigger."
           ],
           "after": "Configure Wi-Fi and bind the device. Follow the individual peripheral lessons before running combined commands.",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/mcp.html",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
           "status": "engineering",
           "notice": "Engineering firmware: all four tool families compile; combined peripheral acceptance remains pending. Follow the exact wiring and test each module."
         }
