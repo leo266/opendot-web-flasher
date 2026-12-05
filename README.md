@@ -35,11 +35,11 @@ Merged images overwrite every sector in their written range, including padded se
 5. For multiple versions, create unique demo IDs with a common firmware family field; include each allowed release ID in the kit's demos list. The UI groups these releases under one firmware and lists their versions.
 6. Check, test, build and push to main. Direct links use ?product=<id>&kit=<id>&demo=<release-id>.
 
-The 3-item kit starts with hardware setup and offers no program requiring missing LCD/audio modules. The 4-, 7- and 11-item choices expose matching lessons.
+The 3-item kit offers a standalone Wi-Fi AP Camera program: join **ESP32S3 CAM**, with **no password**, and open **http://192.168.4.1**. It requires no LCD or audio modules. The 4-, 7- and 11-item choices retain their matching lessons.
 
 ## Verification scope
 
-Node tests cover incompatible deep links, version isolation, chip/capacity mismatch before write, failed verification, reset recovery, idle reader cancellation and concurrent operation guards. These software tests do not claim a real Web Serial flash. Browser hardware writing and the combined eleven-item peripheral acceptance still need an actual device session.
+Node tests cover incompatible deep links, kit-specific AP Camera selection, version isolation, chip/capacity mismatch before write, failed verification, reset recovery, idle reader cancellation and concurrent operation guards. These software tests complement physical device checks; the tutorial's validation page records hardware, browser and operator observations separately.
 
 ## Licenses
 

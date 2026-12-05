@@ -3,15 +3,18 @@
   "products": [
     {
       "id": "s3-shield",
-      "name": "ESP32-S3 CAM \u00b7 All-in-One Shield",
+      "name": "ESP32-S3 CAM · All-in-One Shield",
       "kits": [
         {
           "id": "kit3",
           "name": "3-item kit",
           "image": "images/kit3.png",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/functions.html",
-          "demos": [],
-          "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/firmware.html"
+          "demos": [
+            "ap-camera"
+          ],
+          "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/firmware.html",
+          "defaultDemo": "ap-camera"
         },
         {
           "id": "kit4",
@@ -56,8 +59,8 @@
         {
           "id": "camera-preview",
           "name": "Camera live preview",
-          "summary": "Offline camera image on the 240 \u00d7 240 display.",
-          "description": "Offline camera image on the 240 \u00d7 240 display.",
+          "summary": "Offline camera image on the 240 × 240 display.",
+          "description": "Offline camera image on the 240 × 240 display.",
           "version": "1.0.0",
           "chip": "ESP32-S3",
           "manifest": "manifests/camera-preview.json",
@@ -109,7 +112,7 @@
             "Strip DIN48; disconnect the ultrasonic module.",
             "Power off before changing wiring. Remove the TF card and use CH343 USB-C."
           ],
-          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile\u2019s illustrated tests.",
+          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile’s illustrated tests.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
           "status": "hardware-tested",
           "notice": "Choose one GPIO48 device: RGB DIN or ultrasonic TRIG. The two peripheral profiles are separate applications."
@@ -130,10 +133,30 @@
             "Ultrasonic TRIG48 / ECHO46 direct, supplied 3.3-5 V-compatible module at 3.3 V. Disconnect the RGB strip.",
             "Power off before changing wiring. Remove the TF card and use CH343 USB-C."
           ],
-          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile\u2019s illustrated tests.",
+          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile’s illustrated tests.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
           "status": "hardware-tested",
           "notice": "Choose one GPIO48 device: RGB DIN or ultrasonic TRIG. The two peripheral profiles are separate applications."
+        },
+        {
+          "id": "ap-camera",
+          "name": "Wi-Fi AP Camera",
+          "summary": "Join ESP32S3 CAM and view the camera at 192.168.4.1.",
+          "description": "Local GC0308 browser camera for the 3-item kit. No LCD, audio modules, router or account needed.",
+          "version": "1.0.0-apcam",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/ap-camera.json",
+          "sha256": "19638e783f6442fca62dbe5e291e03341091592bfb41525a100209878ebbba4c",
+          "bytes": 1017024,
+          "requirements": [
+            "ESP32-S3 N16R8 with GC0308 camera; no LCD/audio modules required.",
+            "Use CH343 USB-C and a data cable. Release BOOT after installation.",
+            "A phone, tablet or computer with 2.4 GHz Wi-Fi is required to view the picture."
+          ],
+          "after": "Join ESP32S3 CAM (no password), stay connected without Internet, then open http://192.168.4.1.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/functions.html",
+          "status": "wireless-validation-pending",
+          "notice": "This application replaces the LCD preview or XiaoZhi program. Merged installation can overwrite saved settings."
         }
       ]
     }

@@ -7,9 +7,11 @@ import {SerialSession} from '../src/serial-session.js';
 import {firmwareChoices,releasesFor,initialSelection} from '../src/selection.js';
 
 const catalog=JSON.parse(fs.readFileSync('public/catalog.json'));
-test('kit selection rejects an incompatible deep link and isolates starter kit',()=>{
+test('starter kit only offers its screen-free AP camera and rejects an incompatible deep link',()=>{
   const s=initialSelection(catalog,new URLSearchParams('product=s3-shield&kit=kit3&demo=aiot11'));
-  assert.equal(s.demo,null);assert.deepEqual(firmwareChoices(s.product,s.kit),[]);
+  assert.equal(s.demo,null);assert.deepEqual(firmwareChoices(s.product,s.kit),[{id:'ap-camera',name:'Wi-Fi AP Camera'}]);
+  assert.equal(initialSelection(catalog,new URLSearchParams('kit=kit3&demo=ap-camera')).demo.id,'ap-camera');
+  assert.ok(!s.kit.demos.includes('camera-preview')&&!s.kit.demos.includes('voice-vision'));
   assert.equal(initialSelection(catalog,new URLSearchParams('kit=missing')),null);
 });
 test('version grouping only exposes releases included by the chosen kit',()=>{
