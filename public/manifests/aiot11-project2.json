@@ -1,0 +1,17 @@
+{
+  "name": "Project 2 — Servo only",
+  "version": "2.5.3-aiot11.4",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/opendot-aiot11-project2.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

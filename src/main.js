@@ -40,7 +40,7 @@ async function selectDemo(next){
   $('description').textContent=demo?.description||(kit.demos.length?'Choose the firmware and version for your intended lesson.':'The 3-item kit has no display or audio modules. Follow its hardware tutorial before adding a demonstration.');
   $('lessonLink').href=kit.lesson||demo?.lesson;
   $('installGuideLink').href=kit.installation||'guide.html';$('supportGuideLink').href=kit.installation||'guide.html';
-  if(kit.factoryFirmware)$('description').textContent+=' Factory firmware is preinstalled. Start with the tutorial function tests; use this installer for recovery or updates.';
+  if(kit.factoryFirmware&&demo?.id===kit.defaultDemo)$('description').textContent+=' Factory firmware is preinstalled. Start with the tutorial function tests; use this installer for recovery or updates.';
   $('afterText').textContent=demo?.after||'';requirementList($('requirements'));updateUrl();
   if(!demo){$('integrity').textContent=kit.demos.length?'Select a firmware above.':'No firmware is required for the first hardware lesson.';$('integrity').className='';updateControls();return;}
   $('integrity').textContent='Checking firmware download…';$('integrity').className='';updateControls();
@@ -69,7 +69,7 @@ function selectKit(p,k,wanted){
 }
 function renderDevices(){
   for(const p of catalog.products){$('deviceList').append(Object.assign(make('p',p.name),{className:'device-group-title'}));const grid=document.createElement('div');grid.className='device-grid';
-    for(const k of p.kits){const b=document.createElement('button');b.className='device-card';b.dataset.product=p.id;b.dataset.kit=k.id;b.setAttribute('aria-pressed','false');const img=new Image();img.src=safeUrl(k.image);img.alt=k.name+' package contents';b.append(img,make('strong',k.name),make('small',k.demos.length?'Camera / voice / hardware lessons':'Hardware starter kit'));b.onclick=()=>{selectKit(p,k);$('deviceDialog').close();};grid.append(b);}
+  for(const k of p.kits){const b=document.createElement('button');b.className='device-card';b.dataset.product=p.id;b.dataset.kit=k.id;b.setAttribute('aria-pressed','false');const img=new Image();img.src=safeUrl(k.image);img.alt=k.name+' package contents';const hint=k.id==='kit11'?'5 projects / Project 5 preinstalled':k.demos.length?'Camera / voice / hardware lessons':'Hardware starter kit';b.append(img,make('strong',k.name),make('small',hint));b.onclick=()=>{selectKit(p,k);$('deviceDialog').close();};grid.append(b);}
     $('deviceList').append(grid);
   }
 }

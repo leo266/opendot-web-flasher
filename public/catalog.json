@@ -47,11 +47,14 @@
           "image": "images/kit11.png",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
           "demos": [
-            "aiot11-rgb",
-            "aiot11-ultrasonic"
+            "aiot11-project1",
+            "aiot11-project2",
+            "aiot11-project3",
+            "aiot11-project4",
+            "aiot11-project5"
           ],
           "installation": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/firmware.html",
-          "defaultDemo": "aiot11-rgb",
+          "defaultDemo": "aiot11-project5",
           "factoryFirmware": true
         }
       ],
@@ -77,6 +80,106 @@
           "notice": ""
         },
         {
+          "id": "aiot11-project1",
+          "name": "Project 1 — RGB strip only",
+          "summary": "Eight-pixel RGB strip controls through XiaoZhi MCP.",
+          "description": "Eight-pixel RGB strip controls through XiaoZhi MCP.",
+          "version": "2.5.3-aiot11.4",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/aiot11-project1.json",
+          "sha256": "75742b183291952c8f779caac2a986721bd2ccc9758a6eb0a546baff2e9b57de",
+          "bytes": 9651461,
+          "requirements": [
+            "Connect only the RGB strip: DIN48, 3V3 and GND.",
+            "Leave servo, DHT11 and ultrasonic sensor disconnected.",
+            "Keep LCD/audio fitted; remove the TF card; use CH343 USB-C."
+          ],
+          "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project1",
+          "status": "build-verified",
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+        },
+        {
+          "id": "aiot11-project2",
+          "name": "Project 2 — Servo only",
+          "summary": "Servo movement controls through XiaoZhi MCP.",
+          "description": "Servo movement controls through XiaoZhi MCP.",
+          "version": "2.5.3-aiot11.4",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/aiot11-project2.json",
+          "sha256": "55eccd57a400a900b5cd4468af1e1c888746c9e04e8339a414a7429427ddd67b",
+          "bytes": 9651461,
+          "requirements": [
+            "Connect only the servo: signal14, 3V3 and GND.",
+            "Leave RGB strip, DHT11 and ultrasonic sensor disconnected.",
+            "Keep LCD/audio fitted; remove the TF card; use CH343 USB-C."
+          ],
+          "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project2",
+          "status": "build-verified",
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+        },
+        {
+          "id": "aiot11-project3",
+          "name": "Project 3 — Camera conversation + servo",
+          "summary": "GC0308 still-image conversation with servo MCP control.",
+          "description": "GC0308 still-image conversation with servo MCP control.",
+          "version": "2.5.3-aiot11.4",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/aiot11-project3.json",
+          "sha256": "0cb49e9c2946b6a13a0ab59a331f38d0ee50c32d33a8f85e71950f0d03d558ca",
+          "bytes": 9651461,
+          "requirements": [
+            "Connect only the servo: signal14, 3V3 and GND. GC0308 is fitted on the camera board.",
+            "Leave RGB strip, DHT11 and ultrasonic sensor disconnected.",
+            "Keep LCD/audio fitted; remove the TF card; use CH343 USB-C."
+          ],
+          "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project3",
+          "status": "build-verified",
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+        },
+        {
+          "id": "aiot11-project4",
+          "name": "Project 4 — Ultrasonic sensor only",
+          "summary": "Ultrasonic distance measurement through XiaoZhi MCP.",
+          "description": "Ultrasonic distance measurement through XiaoZhi MCP.",
+          "version": "2.5.3-aiot11.4",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/aiot11-project4.json",
+          "sha256": "2252fd2d0bafa6540e2dc8d7527bf278295ad893da684c6f1b97760cf4373689",
+          "bytes": 9651461,
+          "requirements": [
+            "Connect only the supplied ultrasonic sensor: TRIG48, ECHO46, 3V3 and GND.",
+            "The supplied sensor supports 3.3–5 V; direct ECHO is used at 3.3 V.",
+            "Leave RGB strip, servo and DHT11 disconnected; keep LCD/audio fitted."
+          ],
+          "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project4",
+          "status": "build-verified",
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+        },
+        {
+          "id": "aiot11-project5",
+          "name": "Project 5 — Integrated factory firmware",
+          "summary": "Factory application with RGB, servo, DHT11, camera, voice and MCP.",
+          "description": "Factory application with RGB, servo, DHT11, camera, voice and MCP.",
+          "version": "2.5.3-aiot11.3",
+          "chip": "ESP32-S3",
+          "manifest": "manifests/aiot11-project5.json",
+          "sha256": "a3c8a0884c8f334d2574938a75c3a604740bbc0983471114011fa132fe9d4eb5",
+          "bytes": 9651461,
+          "requirements": [
+            "Factory wiring: RGB DIN48, servo signal14 and DHT11 DATA3; all use 3V3 and GND.",
+            "GC0308 camera, LCD, microphone and speaker remain fitted.",
+            "Remove the TF card and use CH343 USB-C."
+          ],
+          "after": "Project 5 is installed at the factory. Configure Wi-Fi or binding only if needed, then start the illustrated tests. Use BOOT for listening.",
+          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project5",
+          "status": "hardware-tested",
+          "notice": "This is the integrated factory application. It was previously exercised with the supplied RGB, servo and DHT11 hardware; it does not include ultrasonic control."
+        },
+        {
           "id": "voice-vision",
           "name": "XiaoZhi voice & vision",
           "summary": "English voice assistant with still-image camera questions.",
@@ -95,48 +198,6 @@
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/functions.html",
           "status": "validated",
           "notice": ""
-        },
-        {
-          "id": "aiot11-rgb",
-          "name": "RGB + servo + DHT11",
-          "summary": "RGB + servo + DHT11 with voice, camera and BOOT listening.",
-          "description": "RGB + servo + DHT11 with voice, camera and BOOT listening. GPIO48 is dedicated to the selected peripheral.",
-          "version": "2.5.3-aiot11.3",
-          "chip": "ESP32-S3",
-          "manifest": "manifests/aiot11-rgb.json",
-          "sha256": "a3c8a0884c8f334d2574938a75c3a604740bbc0983471114011fa132fe9d4eb5",
-          "bytes": 9651461,
-          "requirements": [
-            "Keep LCD and audio wiring unchanged. BOOT GPIO0 remains click-to-talk.",
-            "Servo signal14, DHT11 DATA3. All supplied peripherals use Shield 3V3 and GND.",
-            "Strip DIN48; disconnect the ultrasonic module.",
-            "Power off before changing wiring. Remove the TF card and use CH343 USB-C."
-          ],
-          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile's illustrated tests.",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
-          "status": "hardware-tested",
-          "notice": "Choose one GPIO48 device: RGB DIN or ultrasonic TRIG. The two peripheral profiles are separate applications."
-        },
-        {
-          "id": "aiot11-ultrasonic",
-          "name": "Ultrasonic + servo + DHT11",
-          "summary": "Ultrasonic + servo + DHT11 with voice, camera and BOOT listening.",
-          "description": "Ultrasonic + servo + DHT11 with voice, camera and BOOT listening. GPIO48 is dedicated to the selected peripheral.",
-          "version": "2.5.3-aiot11.3",
-          "chip": "ESP32-S3",
-          "manifest": "manifests/aiot11-ultrasonic.json",
-          "sha256": "8af88c37c5929f3708d15e9f2aa3868034740d3fc621d97c4529b89bf33c2123",
-          "bytes": 9651461,
-          "requirements": [
-            "Keep LCD and audio wiring unchanged. BOOT GPIO0 remains click-to-talk.",
-            "Servo signal14, DHT11 DATA3. All supplied peripherals use Shield 3V3 and GND.",
-            "Ultrasonic TRIG48 / ECHO46 direct, supplied 3.3-5 V-compatible module at 3.3 V. Disconnect the RGB strip.",
-            "Power off before changing wiring. Remove the TF card and use CH343 USB-C."
-          ],
-          "after": "Release BOOT and press RESET if needed. Configure Wi-Fi/binding if settings were cleared. Short-press BOOT or say Hi ESP, then follow this profile's illustrated tests.",
-          "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html",
-          "status": "hardware-tested",
-          "notice": "Choose one GPIO48 device: RGB DIN or ultrasonic TRIG. The two peripheral profiles are separate applications."
         },
         {
           "id": "ap-camera",

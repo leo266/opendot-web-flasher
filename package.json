@@ -1,8 +1,11 @@
 {
   "name": "opendot-web-flasher",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 18765",
     "build": "vite build --base=./",
