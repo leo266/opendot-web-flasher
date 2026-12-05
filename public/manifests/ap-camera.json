@@ -1,6 +1,6 @@
 {
   "name": "opendot Wi-Fi AP Camera",
-  "version": "1.0.0-apcam",
+  "version": "1.3.0-apcam",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [

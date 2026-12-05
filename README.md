@@ -35,7 +35,7 @@ Merged images overwrite every sector in their written range, including padded se
 5. For multiple versions, create unique demo IDs with a common firmware family field; include each allowed release ID in the kit's demos list. The UI groups these releases under one firmware and lists their versions.
 6. Check, test, build and push to main. Direct links use ?product=<id>&kit=<id>&demo=<release-id>.
 
-The 3-item kit offers a standalone Wi-Fi AP Camera program: join **ESP32S3 CAM**, with **no password**, and open **http://192.168.4.1**. It requires no LCD or audio modules. The 4-, 7- and 11-item choices retain their matching lessons.
+The 3-item kit offers a standalone Wi-Fi AP Camera program: join **ESP32S3 CAM**, with **no password**, and open **http://192.168.4.1**. Version 1.3.0 uses 320 × 240 color MJPEG from the GC0308 YUV422 sensor path, with the AP on channel 9 at 19.5 dBm. Its board-side capture/encode and local TCP measurements are not phone Wi-Fi benchmarks; the tutorial records the owner's wireless retest separately. It requires no LCD or audio modules. The 4-, 7- and 11-item choices retain their matching lessons.
 
 ## Verification scope
 
