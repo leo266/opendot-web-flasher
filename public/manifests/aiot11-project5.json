@@ -1,6 +1,6 @@
 {
   "name": "Project 5 — Integrated factory firmware",
-  "version": "2.5.3-aiot11.3",
+  "version": "2.5.3-aiot11.5",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 0,
   "builds": [

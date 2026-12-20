@@ -13,6 +13,8 @@ for(const product of catalog.products){
   for(const demo of product.demos){
     const manifestFile=path.resolve(root,demo.manifest);if(!manifestFile.startsWith(root+path.sep))throw Error('Unsafe manifest path');
     const manifest=JSON.parse(fs.readFileSync(manifestFile,'utf8'));const build=manifest.builds.find(b=>b.chipFamily===demo.chip);
+    if(manifest.version!==demo.version)throw Error('Manifest version mismatch: '+demo.id);
+    if(!demo.source?.startsWith('https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/'))throw Error('Missing complete source archive: '+demo.id);
     if(!build||build.parts.length!==1||build.parts[0].offset!==0)throw Error('Bad merged image layout');
     const file=path.resolve(path.dirname(manifestFile),build.parts[0].path);if(!file.startsWith(root+path.sep))throw Error('Unsafe firmware path');
     const data=fs.readFileSync(file);if(data.length!==demo.bytes||createHash('sha256').update(data).digest('hex')!==demo.sha256)throw Error('Firmware mismatch');

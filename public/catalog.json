@@ -64,20 +64,21 @@
           "name": "Camera live preview",
           "summary": "Offline camera image on the 240 × 240 display.",
           "description": "Offline camera image on the 240 × 240 display.",
-          "version": "1.0.0",
+          "version": "1.1.0",
           "chip": "ESP32-S3",
           "manifest": "manifests/camera-preview.json",
-          "sha256": "1e04a0c835b827e004da5771ebd9bfea9fd37b6d1dbb2d1fb3ba0d53845bd680",
-          "bytes": 389184,
+          "sha256": "9916805b6be1b7acb17f5573145bfa981239712b10a44cbfc27b2a10e2baf7d0",
+          "bytes": 422464,
           "requirements": [
             "ESP32-S3 N16R8 with GC0308 camera.",
             "ST7789 display: BL38, SCL19, SDA20, RST21, DC47, CS45.",
             "Remove the TF card. Use the CH343 USB-C data connection."
           ],
-          "after": "After reset, the display should show a moving camera image. No Wi-Fi or account is needed.",
+          "after": "After reset, the display should show a moving camera image. No Wi-Fi or account is needed. Factory status: After a successful camera-to-LCD transfer, the onboard RGB blinks blue at 50% brightness: 1 second on, 1 second off.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/functions.html",
           "status": "validated",
-          "notice": ""
+          "notice": "",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip"
         },
         {
           "id": "aiot11-project1",
@@ -97,7 +98,8 @@
           "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project1",
           "status": "build-verified",
-          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application.",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip"
         },
         {
           "id": "aiot11-project2",
@@ -117,7 +119,8 @@
           "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project2",
           "status": "build-verified",
-          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application.",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip"
         },
         {
           "id": "aiot11-project3",
@@ -137,7 +140,8 @@
           "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project3",
           "status": "build-verified",
-          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application.",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip"
         },
         {
           "id": "aiot11-project4",
@@ -157,67 +161,71 @@
           "after": "Open the matching Step 3 test to complete Wi-Fi/account setup, then ask XiaoZhi to run the project MCP action.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project4",
           "status": "build-verified",
-          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application."
+          "notice": "Build-verified focused configuration. A project-specific device write and visible hardware result are not claimed. Project 5 is the preinstalled integrated application.",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip"
         },
         {
           "id": "aiot11-project5",
           "name": "Project 5 — Integrated factory firmware",
           "summary": "Factory application with RGB, servo, DHT11, camera, voice and MCP.",
           "description": "Factory application with RGB, servo, DHT11, camera, voice and MCP.",
-          "version": "2.5.3-aiot11.3",
+          "version": "2.5.3-aiot11.5",
           "chip": "ESP32-S3",
           "manifest": "manifests/aiot11-project5.json",
-          "sha256": "a3c8a0884c8f334d2574938a75c3a604740bbc0983471114011fa132fe9d4eb5",
+          "sha256": "3fa1f26677e1573c5772cdaf96d3d4ce155bb8062e647d698a5531d650b5de51",
           "bytes": 9651461,
           "requirements": [
             "Factory wiring: RGB DIN48, servo signal14 and DHT11 DATA3; all use 3V3 and GND.",
             "GC0308 camera, LCD, microphone and speaker remain fitted.",
             "Remove the TF card and use CH343 USB-C."
           ],
-          "after": "Project 5 is installed at the factory. Configure Wi-Fi or binding only if needed, then start the illustrated tests. Use BOOT for listening.",
+          "after": "Project 5 is installed at the factory. Configure Wi-Fi or binding only if needed, then start the illustrated tests. Use BOOT for listening. Factory status: After Wi-Fi is ready, the onboard RGB blinks blue without a usable camera, or purple after a valid camera capture. Brightness is 50%; 1 second on, 1 second off. RGB strip commands take priority over the status blink until restart. The onboard RGB mirrors strip pixel 0 on GPIO48.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit11/functions.html#kit11-project5",
           "status": "hardware-tested",
-          "notice": "This is the integrated factory application. It was previously exercised with the supplied RGB, servo and DHT11 hardware; it does not include ultrasonic control."
+          "notice": "This is the integrated factory application. It was previously exercised with the supplied RGB, servo and DHT11 hardware; it does not include ultrasonic control.",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AIoT11_Five_Project_Source_v2.5.3-aiot11.5.zip"
         },
         {
           "id": "voice-vision",
           "name": "XiaoZhi voice & vision",
           "summary": "English voice assistant with still-image camera questions.",
           "description": "English voice assistant with still-image camera questions.",
-          "version": "2.5.3",
+          "version": "2.5.4-factory",
           "chip": "ESP32-S3",
           "manifest": "manifests/voice-vision.json",
-          "sha256": "00e0dfd3e8b34b96d626672d9325e4607d3323934cdc23248e774e964a9b9dcc",
+          "sha256": "d045eb151daed3aeee3c05283285a9af117de558baf18e3394db26260b32abed",
           "bytes": 9651461,
           "requirements": [
             "Display connected as above with BL38.",
             "INMP441: WS1, SCK2, SD42. Amplifier: LRC41, BCLK40, DIN39.",
             "Remove the TF card. Use your own 2.4 GHz Wi-Fi and XiaoZhi account."
           ],
-          "after": "Press RESET, configure Wi-Fi, bind the six-digit code, then say Hi ESP.",
+          "after": "Press RESET, configure Wi-Fi, bind the six-digit code, then say Hi ESP. Factory status: After Wi-Fi is ready, the onboard RGB blinks blue without a usable camera, or purple after a valid camera capture. Brightness is 50%; 1 second on, 1 second off.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit7/functions.html",
           "status": "validated",
-          "notice": ""
+          "notice": "",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Xiaozhi_MCP_Control_v2.5.4-factory.zip"
         },
         {
           "id": "ap-camera",
           "name": "Wi-Fi AP Camera",
           "summary": "Join ESP32S3 CAM and view the camera at 192.168.4.1.",
           "description": "Local GC0308 browser camera for the 3-item kit. No LCD, audio modules, router or account needed.",
-          "version": "1.3.0-apcam",
+          "version": "1.4.0-apcam",
           "chip": "ESP32-S3",
           "manifest": "manifests/ap-camera.json",
-          "sha256": "3a66b7a748543bcb4d5d4c73a85414bda6449b35908e0b572758a131d06390ed",
-          "bytes": 1136128,
+          "sha256": "4458c38e4dd5431d1045b9cb2cabd6c2f81b801a81971f871f5f11547bdb627d",
+          "bytes": 1164144,
           "requirements": [
             "ESP32-S3 N16R8 with GC0308 camera; no LCD/audio modules required.",
             "Use CH343 USB-C and a data cable. Release BOOT after installation.",
             "A phone, tablet or computer with 2.4 GHz Wi-Fi is required to view the picture."
           ],
-          "after": "Join ESP32S3 CAM (no password), stay connected without Internet, then open http://192.168.4.1.",
+          "after": "Join ESP32S3 CAM (no password), stay connected without Internet, then open http://192.168.4.1. Factory status: After Wi-Fi is ready, the onboard RGB blinks blue without a usable camera, or purple after a valid camera capture. Brightness is 50%; 1 second on, 1 second off.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit3/functions.html",
           "status": "hardware-tested",
-          "notice": "Owner-tested phone playback: smoother motion at 320 × 240 color. This application replaces the LCD preview or XiaoZhi program. Merged installation can overwrite saved settings."
+          "notice": "Owner-tested phone playback: smoother motion at 320 × 240 color. This application replaces the LCD preview or XiaoZhi program. Merged installation can overwrite saved settings.",
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_AP_Camera_v1.4.0.zip"
         }
       ]
     }
