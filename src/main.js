@@ -39,7 +39,7 @@ async function selectDemo(next){
   $('versionStep').classList.toggle('active',!!demo);$('demoTitle').textContent=demo?.name||(kit.demos.length?'Choose firmware':'Start with the hardware');
   $('description').textContent=demo?.description||(kit.demos.length?'Choose the firmware and version for your intended lesson.':'The 3-item kit has no display or audio modules. Follow its hardware tutorial before adding a demonstration.');
   $('lessonLink').href=kit.lesson||demo?.lesson;
-  $('sourceLink').hidden=!demo?.source;$('sourceLink').href=demo?.source||'https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/firmware-downloads.html';
+  $('sourceLink').hidden=!demo?.source;$('sourceLink').href=demo?.source||'https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/';
   $('installGuideLink').href=kit.installation||'guide.html';$('supportGuideLink').href=kit.installation||'guide.html';
   if(kit.factoryFirmware&&demo?.id===kit.defaultDemo)$('description').textContent+=' Factory firmware is preinstalled. Start with the tutorial function tests; use this installer for recovery or updates.';
   $('afterText').textContent=demo?.after||'';requirementList($('requirements'));updateUrl();
