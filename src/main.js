@@ -46,10 +46,10 @@ async function selectDemo(next){
   if(!demo){$('integrity').textContent=kit.demos.length?'Select a firmware above.':'No firmware is required for the first hardware lesson.';$('integrity').className='';updateControls();return;}
   $('integrity').textContent='Checking firmware download…';$('integrity').className='';updateControls();
   try{
-    const manifestUrl=safeUrl(demo.manifest),r=await fetch(manifestUrl);if(!r.ok)throw Error('Firmware manifest download failed.');
+    const manifestUrl=safeUrl(demo.manifest),r=await fetch(manifestUrl,{cache:'no-store'});if(!r.ok)throw Error('Firmware manifest download failed.');
     const manifest=await r.json(),build=manifest.builds.find(b=>b.chipFamily===demo.chip);
     if(!build||build.parts.length!==1||build.parts[0].offset!==0)throw Error('Invalid merged firmware layout.');
-    const response=await fetch(safeUrl(build.parts[0].path,manifestUrl));if(!response.ok)throw Error('Firmware download failed.');
+    const response=await fetch(safeUrl(build.parts[0].path,manifestUrl),{cache:'no-store'});if(!response.ok)throw Error('Firmware download failed.');
     const bytes=new Uint8Array(await response.arrayBuffer()),hash=bytesToHex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));
     if(hash!==demo.sha256||bytes.length!==demo.bytes)throw Error('Firmware integrity check failed. Reload the page and try again.');
     if(token!==generation)return;
@@ -106,5 +106,5 @@ function theme(value){document.documentElement.dataset.theme=value;$('themeButto
 try{theme(localStorage.getItem('opendot-theme')||'light');}catch{theme('light');}
 $('themeButton').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('compatibility').textContent=supported?'Desktop Chrome / Edge · Web Serial ready':'Open the HTTPS site in desktop Chrome or Edge to connect a device.';
-try{const r=await fetch('./catalog.json');if(!r.ok)throw Error('Product catalog could not be downloaded.');catalog=await r.json();renderDevices();const initial=initialSelection(catalog,query);if(initial)selectKit(initial.product,initial.kit,initial.demo?.id);updateControls();}
+try{const r=await fetch('./catalog.json',{cache:'no-store'});if(!r.ok)throw Error('Product catalog could not be downloaded.');catalog=await r.json();renderDevices();const initial=initialSelection(catalog,query);if(initial)selectKit(initial.product,initial.kit,initial.demo?.id);updateControls();}
 catch(error){status(error.message,'error');}
