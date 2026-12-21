@@ -64,21 +64,21 @@
           "name": "Camera live preview",
           "summary": "Offline camera image on the 240 × 240 display.",
           "description": "Offline camera image on the 240 × 240 display.",
-          "version": "1.1.0",
+          "version": "1.2.0",
           "chip": "ESP32-S3",
           "manifest": "manifests/camera-preview.json",
-          "sha256": "9916805b6be1b7acb17f5573145bfa981239712b10a44cbfc27b2a10e2baf7d0",
-          "bytes": 422464,
+          "sha256": "48ccb02723b3c1dd6e6f383f28061821795345a315eb8deeb362846331cc449f",
+          "bytes": 422816,
           "requirements": [
             "ESP32-S3 N16R8 with GC0308 camera.",
             "ST7789 display: BL38, SCL19, SDA20, RST21, DC47, CS45.",
             "Remove the TF card. Use the CH343 USB-C data connection."
           ],
-          "after": "After reset, the display should show a moving camera image. No Wi-Fi or account is needed. Factory status: After a successful camera-to-LCD transfer, the onboard RGB blinks blue at 50% brightness: 1 second on, 1 second off.",
+          "after": "After reset, the display should show a moving camera image. No Wi-Fi or account is needed. Factory status: After the application starts, the onboard RGB blinks blue without a usable camera, or purple after a valid camera capture. Brightness is 50%; 1 second on, 1 second off. Wi-Fi is not required.",
           "lesson": "https://esp32-s3-all-in-one-shield.readthedocs.io/en/latest/kits/kit4/functions.html",
           "status": "validated",
           "notice": "",
-          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.6.0/ESP32S3_Camera_Live_Preview_v1.1.0.zip"
+          "source": "https://github.com/leo266/esp32-s3-all-in-one-shield/releases/download/v1.7.0/ESP32S3_Camera_Live_Preview_v1.2.0.zip"
         },
         {
           "id": "aiot11-project1",
